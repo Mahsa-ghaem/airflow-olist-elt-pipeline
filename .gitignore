@@ -1,0 +1,30 @@
+# Python virtual environments
+.venv/
+.venv-dbt/
+
+# Raw datasets
+data/raw/
+
+# dbt generated files
+**/target/
+**/dbt_packages/
+**/logs/
+
+# Sensitive files
+.env
+.env.*
+**/profiles.yml
+airflow.cfg
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Local VS Code settings
+**/.vscode/
+
+# SQLTools temporary query files
+*.session.sql
+
+# Default dbt example models
+olist_dbt/models/example/
