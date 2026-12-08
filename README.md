@@ -89,7 +89,27 @@ Implemented five dbt tests covering:
 - Non-null order item identifiers
 - Referential integrity between orders and order items
 
+### 5. Fact Model — Orders
+
+Created `fct_orders.sql` using dbt to combine order information with aggregated order-level financial data.
+
+- Joined `stg_orders` and `int_order_items_by_order` using a `LEFT JOIN`.
+- Preserved orders without matching item records.
+- Included purchase timestamps, order status, item counts, product revenue, and shipping costs.
+
+**Validation results:**
+
+| Metric | Result |
+|---|---:|
+| Total orders | 99,441 |
+| Unique orders | 99,441 |
+| Orders without item totals | 775 |
+
+The validation confirms that the fact model preserves one row per order without introducing duplicates.
+
 **Result: All 5 tests passed successfully.**
+
+## Repository Structure
 
 ## Repository Structure
 
@@ -101,7 +121,14 @@ airflow-olist/
 │   ├── dbt_project.yml
 │   └── models/
 │       ├── staging/
-│       └── intermediate/
+│       │   ├── sources.yml
+│       │   ├── schema.yml
+│       │   ├── stg_orders.sql
+│       │   └── stg_order_items.sql
+│       ├── intermediate/
+│       │   └── int_order_items_by_order.sql
+│       └── marts/
+│           └── fct_orders.sql
 ├── sql/
 │   └── monthly_sales_analysis.sql
 ├── .gitignore
@@ -110,15 +137,22 @@ airflow-olist/
 
 ## Current Development Status
 
-The ingestion, initial staging models, intermediate order aggregation, and initial dbt tests are complete.
+The following components have been completed:
 
-Next milestones:
+- Airflow ingestion of 9 Olist datasets into PostgreSQL.
+- dbt staging models for orders and order items.
+- Intermediate order-level sales aggregation.
+- Five successful dbt data-quality tests.
+- `fct_orders` fact model, validated with 99,441 unique orders.
 
-- Develop the `fct_orders` fact model.
-- Build monthly sales and order-count analytics.
-- Extend the dimensional model and business KPIs.
-- Integrate dbt execution and testing with Airflow.
+### Next Milestones
+
+- Build monthly sales and order-count analytics using dbt.
+- Extend the dimensional model and develop additional business KPIs.
+- Integrate dbt transformations and tests into the Airflow workflow.
 - Develop an analytical dashboard.
+- Improve project documentation and visualizations.
+
 
 ## Dataset
 
