@@ -1,4 +1,4 @@
-````markdown
+
 # Airflow Olist ELT Pipeline
 
 An end-to-end **Data Engineering and Analytics Engineering** portfolio project using **Apache Airflow, PostgreSQL, dbt Core, Python, and SQL**.
@@ -443,4 +443,3 @@ The pipeline currently uses a local PostgreSQL database and local CSV paths.
 Running it on another machine requires configuring the PostgreSQL database, Airflow connection, dbt profile, and local dataset paths.
 
 Database passwords, virtual environments, and local configuration files containing credentials are excluded from version control.
-````
